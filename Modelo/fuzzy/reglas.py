@@ -1,8 +1,11 @@
 from skfuzzy import control as ctrl
 
-from .variables import suciedad, bateria, velocidad, potencia
+from .variables import (
+    suciedad, bateria, velocidad, potencia, bateria_disponible, urgencia_regreso
+)
 
 
+# Reglas de velocidad
 regla_1 = ctrl.Rule(
     suciedad["baja"] & bateria["alta"],
     velocidad["rapida"]
@@ -115,4 +118,35 @@ REGLAS = [
     regla_16,
     regla_17,
     regla_18
+]
+
+
+# Reglas difusas de autonomía
+
+regla_19 = ctrl.Rule(
+    bateria_disponible["baja"],
+    urgencia_regreso["regresar"]
+)
+
+regla_20 = ctrl.Rule(
+    bateria_disponible["media"] & suciedad["baja"],
+    urgencia_regreso["regresar"]
+)
+
+regla_21 = ctrl.Rule(
+    bateria_disponible["media"] &
+    (suciedad["media"] | suciedad["alta"]),
+    urgencia_regreso["continuar"]
+)
+
+regla_22 = ctrl.Rule(
+    bateria_disponible["alta"],
+    urgencia_regreso["continuar"]
+)
+
+REGLAS_AUTONOMIA = [
+    regla_19,
+    regla_20,
+    regla_21,
+    regla_22
 ]

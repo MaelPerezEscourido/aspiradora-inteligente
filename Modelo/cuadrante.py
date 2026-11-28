@@ -4,7 +4,7 @@ class Cuadrante:
         self.x = x
         self.y = y
         self.zona = zona
-        self.suciedad = suciedad
+        self.suciedad = max(0, min(100, suciedad))
         self.obstaculo = obstaculo
 
     def limpiar(self, cantidad):

@@ -1,4 +1,3 @@
-
 from Modelo.zona import Zona
 from Modelo.cuadrante import Cuadrante
 
@@ -7,6 +6,7 @@ class Vivienda:
 
     def __init__(self):
         self.zonas = {}
+        self.conexiones = {}
 
     def agregar_zona(self, nombre, filas, columnas):
         if nombre in self.zonas:
@@ -54,3 +54,58 @@ class Vivienda:
 
         cuadrante.obstaculo = obstaculo
         return True
+
+    def conectar_zonas(self, zona1, x1, y1, zona2, x2, y2):
+
+        # Las zonas deben ser diferentes
+        if zona1 == zona2:
+            return False
+
+        origen = (zona1, x1, y1)
+        destino = (zona2, x2, y2)
+
+        # Comprobar que ambos cuadrantes existen y son accesibles
+        for posicion in (origen, destino):
+
+            cuadrante = self.obtener_cuadrante(*posicion)
+
+            if cuadrante is None or cuadrante.obstaculo:
+                return False
+
+        # Crear una conexión bidireccional
+        if destino not in self.conexiones.get(origen, []):
+
+            self.conexiones.setdefault(origen, []).append(destino)
+            self.conexiones.setdefault(destino, []).append(origen)
+
+        return True
+
+    def obtener_vecinos(self, zona, x, y):
+
+        actual = self.obtener_cuadrante(zona, x, y)
+
+        if actual is None or actual.obstaculo:
+            return []
+
+        # Vecinos dentro de la misma zona
+        candidatos = [
+            (zona, x + 1, y),
+            (zona, x - 1, y),
+            (zona, x, y + 1),
+            (zona, x, y - 1)
+        ]
+
+        # Añadir conexiones con otras zonas
+        candidatos += self.conexiones.get((zona, x, y), [])
+
+        vecinos = []
+
+        # Comprobar qué vecinos son accesibles
+        for posicion in candidatos:
+
+            cuadrante = self.obtener_cuadrante(*posicion)
+
+            if cuadrante is not None and not cuadrante.obstaculo:
+                vecinos.append(posicion)
+
+        return vecinos

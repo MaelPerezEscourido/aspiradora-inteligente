@@ -1,5 +1,2 @@
-numpy
-scipy
-scikit-fuzzy
-networkx
-packaging
+# Compatibilidad con las instrucciones anteriores.
+-r ../requirements.txt

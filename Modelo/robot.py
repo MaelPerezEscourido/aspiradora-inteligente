@@ -1,11 +1,30 @@
+from enum import Enum
+
+
+class EstadoRobot(Enum):
+
+    BUSCAR_ZONA = "Buscar zona"
+    NAVEGAR = "Navegar"
+    EVALUAR_BATERIA = "Evaluar batería"
+    LIMPIAR = "Limpiar"
+    REGRESAR_BASE = "Regresar a base"
+    CARGAR = "Cargar"
+    FINALIZADO = "Finalizado"
+    ERROR = "Error"
+
+
 class Robot:
 
     def __init__(self, bateria=100):
+        self.estado = EstadoRobot.BUSCAR_ZONA
         self.bateria = max(0, min(100, bateria))
         self.zona_actual = None
+        self.x = 0
+        self.y = 0
         self.pos_x = 0.0
         self.pos_y = 0.0
         self.velocidad = 0
+        self.potencia = 0
 
     def actualizar_posicion(self, zona, x, y):
         self.zona_actual = zona
@@ -37,9 +56,17 @@ class Robot:
             self.x,
             self.y
         )
+
     def establecer_velocidad(self, velocidad):
-        if velocidad < 0:
+        if not 0 <= velocidad <= 100:
             return False
 
         self.velocidad = velocidad
+        return True
+
+    def establecer_potencia(self, potencia):
+        if not 0 <= potencia <= 100:
+            return False
+
+        self.potencia = potencia
         return True

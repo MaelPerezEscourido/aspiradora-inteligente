@@ -1,7 +1,3 @@
-
-from Modelo.cuadrante import Cuadrante
-
-
 class Zona:
 
     def __init__(self, nombre):
