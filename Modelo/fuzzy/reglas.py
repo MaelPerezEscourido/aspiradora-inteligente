@@ -1,6 +1,6 @@
 from skfuzzy import control as ctrl
 
-from .variables import suciedad, bateria, velocidad
+from .variables import suciedad, bateria, velocidad, potencia
 
 
 regla_1 = ctrl.Rule(
