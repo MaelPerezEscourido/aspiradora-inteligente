@@ -15,11 +15,37 @@ python3 main.py
 
 Si ya existe un entorno virtual, basta con activarlo. El fichero `Modelo/requirements.txt` conserva la compatibilidad con la instalación anterior.
 
+En Windows (PowerShell), sin necesidad de activar el entorno:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+La aplicación abre un monitor Pygame por cuadrículas. Pulsa **Iniciar** para comenzar.
+La perspectiva isométrica queda para una fase posterior.
+
+| Acción | Control |
+|---|---|
+| Iniciar / pausar / reanudar | Botón correspondiente o espacio |
+| Reiniciar con el escenario original | Reiniciar o R |
+| Aumentar / disminuir reproducción | Botones de velocidad o + / − |
+| Desplazar mapa | Rueda, Mayús + rueda o flechas |
+| Salir | Cerrar ventana o Escape |
+
+El monitor muestra batería, velocidad fuzzy, potencia, suciedad, habitación,
+posición continua y cuadrante lógico. La base aparece señalada y los cuadrantes
+con conexiones reales tienen borde azul y una `P`. Al cambiar de habitación se
+ajusta el desplazamiento para mostrar el robot; el resto del tiempo se puede
+desplazar el mapa manualmente. La ventana admite redimensionado desde 960 × 760.
+
 ## Organización
 
 ```text
 Control/
     controlador.py          # BFS, selección de objetivos, movimiento y estados
+    reproductor.py          # Generador, pausa, reinicio y tiempo de reproducción
 Modelo/
     robot.py                # Posición, batería, velocidad, potencia y estados
     vivienda.py             # Zonas, cuadrantes y conexiones
@@ -31,10 +57,11 @@ Modelo/
         reglas.py           # 18 reglas de limpieza y 4 de autonomía
         controlador_fuzzy.py
 Vista/
-    vista.py                # Vista de consola existente
-main.py                     # Ejemplo de ejecución sin interfaz gráfica
+    vista.py                # Renderizado Pygame y recogida de acciones
+main.py                     # Fábrica de escenario y bucle de eventos
 tests/
     test_prototipo.py       # Pruebas de regresión
+    test_integracion_grafica.py # Reproducción y eventos Pygame
 requirements.txt
 ```
 
@@ -49,6 +76,35 @@ requirements.txt
 Los estados se definen en `Modelo.robot.EstadoRobot`: `BUSCAR_ZONA`, `NAVEGAR`, `EVALUAR_BATERIA`, `LIMPIAR`, `REGRESAR_BASE`, `CARGAR`, `FINALIZADO` y `ERROR`. Una posición inicial inválida, una base inaccesible o una limpieza incompleta sin objetivos alcanzables provocan `ERROR`.
 
 ## Integración con la interfaz gráfica
+
+`main.py` mantiene un único bucle a un máximo de 60 FPS: recoge las acciones,
+las aplica al `Reproductor`, actualiza la reproducción y dibuja un fotograma.
+`Vista.recoger_acciones()` y `Vista.dibujar(...)` no contienen bucles de espera
+ni avanzan el generador. La Vista consulta el Modelo sin modificarlo.
+
+`Reproductor(crear_escenario)` recibe una fábrica que devuelve
+`(vivienda, robot, cargador, controlador)`. Ofrece `iniciar()`, `pausar()`,
+`reanudar()`, `reiniciar()`, `cambiar_velocidad(direccion)`, `actualizar(segundos)`
+y `cerrar()`. La dirección es −1 o +1. Sus estados de reproducción son
+independientes de los estados del robot; `Cerrado` indica cancelación, no éxito.
+
+El ritmo base es de 15 avances del generador por segundo, con multiplicadores
+0,25×, 0,5×, 1×, 2× y 4×. Se avanza como máximo una vez por fotograma y se descartan
+pasos temporales atrasados, por lo que en equipos lentos el ritmo puede ser menor.
+La velocidad de reproducción nunca cambia la velocidad fuzzy ni el consumo.
+No se omiten estados del generador para recuperar tiempo perdido.
+
+La pausa conserva el generador y el tiempo pendiente. Reiniciar cierra primero
+el generador anterior y crea todos los objetos de nuevo; vuelve a preparado y 1×.
+El cierre, la finalización y los errores liberan el generador y ejecutan sus
+bloques `finally`. La ventana sigue abierta tras `FINALIZADO` o `ERROR` del Modelo.
+
+`CARGAR` permanece visible durante un segundo de reproducción (también pausable).
+Durante esa espera la batería conserva el valor del Modelo. Al avanzar de nuevo,
+el cargador la lleva instantáneamente al 100 %. Los cambios de habitación también
+son instantáneos y siguen exclusivamente las conexiones del Modelo.
+
+### Uso directo del controlador progresivo
 
 El controlador no depende de una biblioteca gráfica. La interfaz debe crear una vivienda válida, un robot colocado en un cuadrante accesible y un cargador alcanzable. Ejemplo mínimo:
 
@@ -110,7 +166,7 @@ Mantener el mapa, las conexiones, el cargador y los atributos del robot sin modi
 - `mover_robot`, `seguir_ruta`, `regresar_base`: versiones síncronas conservadas; también existen sus equivalentes `iterar_*`.
 - `ControladorFuzzy.calcular_velocidad`: conservado para consultas de velocidad.
 
-Se han eliminado cuatro métodos antiguos sin llamadas desde el ZIP revisado: `mover_aleatorio`, `limpiar_zona`, `limpiar_hasta_terminar`, `regresar_y_recargar`. Si la interfaz externa usa alguno, migrar al ciclo de `iterar_limpieza` o consultar los métodos de navegación y limpieza de una iteración. La interfaz gráfica de la otra rama no se ha revisado.
+Se han eliminado cuatro métodos antiguos sin llamadas desde el ZIP revisado: `mover_aleatorio`, `limpiar_zona`, `limpiar_hasta_terminar`, `regresar_y_recargar`. Si la interfaz externa usa alguno, migrar al ciclo de `iterar_limpieza` o consultar los métodos de navegación y limpieza de una iteración. La antigua llamada bloqueante `Vista.mostrar_interfaz` se sustituye por `recoger_acciones()` y `dibujar(robot, vivienda, cargador, estado_reproduccion, multiplicador)`.
 
 ## Pruebas
 
@@ -119,6 +175,19 @@ python3 -m unittest discover -s tests -v
 ```
 
 Incluyen navegación BFS, obstáculos, prioridad, inferencia difusa, reserva energética, recarga antes y durante la limpieza, movimiento progresivo, cancelación de movimiento, casos inaccesibles y validaciones iniciales.
+
+Las pruebas de integración usan tiempo controlado y SDL `dummy` para comprobar
+equivalencia exacta con la ejecución síncrona (incluido el escenario del arranque),
+pausa, recarga, reinicio, cierre de generadores delegados, errores y eventos durante
+toda la simulación. No requieren una pantalla ni esperas reales. En PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Para comprobar visualmente, iniciar la aplicación y observar navegación, limpieza,
+cambio de habitación, regreso, recarga y finalización; probar pausa, reinicio,
+velocidad, desplazamiento y cierre durante el movimiento.
 
 ## Simplificaciones del prototipo
 

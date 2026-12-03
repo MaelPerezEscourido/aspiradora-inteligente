@@ -3,9 +3,11 @@ from Modelo.robot import Robot
 from Control.controlador import Controlador
 from Modelo.cargador import Cargador
 from Vista.vista import Vista
+from Control.reproductor import Reproductor
+import pygame
 
 
-def main():
+def crear_escenario():
 
     # Crear vivienda
     vivienda = Vivienda()
@@ -33,7 +35,7 @@ def main():
 
     # Conectar las habitaciones
     vivienda.conectar_zonas(
-        "Salon", 1, 1,
+        "Salon", 7, 3,
         "Cocina", 0, 1
     )
 
@@ -41,40 +43,39 @@ def main():
     robot = Robot(bateria=35)
     robot.actualizar_posicion("Salon", 0, 0)
 
-    # Crear controlador y vista
-    controlador = Controlador()
+    return vivienda, robot, Cargador("Salon", 0, 0), Controlador()
+
+
+def ejecutar_fotograma(reproductor, vista, segundos):
+    """Procesa entradas antes de avanzar y dibuja también durante la pausa."""
+    acciones = vista.recoger_acciones()
+    if "salir" in acciones:
+        return False
+    for accion in acciones:
+        reproductor.aplicar_accion(accion)
+        if accion == "reiniciar":
+            vista.reiniciar_presentacion()
+    # El tiempo anterior a una acción no pertenece al nuevo estado.
+    reproductor.actualizar(0 if acciones else segundos)
+    vista.dibujar(reproductor.robot, reproductor.vivienda, reproductor.cargador,
+                  reproductor.estado, reproductor.multiplicador)
+    return True
+
+
+def main():
+    reproductor = Reproductor(crear_escenario)
     vista = Vista()
-
-<<<<<<< Updated upstream
-    # Crear cargador
-    cargador = Cargador("Salon", 0, 0)
-
-    # Estado inicial
-    print("\nANTES DE LIMPIAR")
-    vista.mostrar_estado_robot(robot)
-    vista.mostrar_vivienda(vivienda)
-
-    # Limpiar toda la vivienda automáticamente
-    print("\nINICIANDO LIMPIEZA AUTOMÁTICA")
-    controlador.limpiar_vivienda(robot, vivienda, cargador)
-=======
+    reloj = pygame.time.Clock()
     try:
-        print("\nANTES DE LIMPIAR")
-        vista.mostrar_estado_robot(robot)
-        vista.mostrar_vivienda(vivienda)
-        if vista.mostrar_interfaz(robot, vivienda, permitir_inicio=True) == "salir":
-            return
-
-        print("\nINICIANDO LIMPIEZA AUTOMÁTICA")
-        controlador.limpiar_zona(robot, vivienda)
->>>>>>> Stashed changes
-
-        print("\nDESPUÉS DE LIMPIAR")
-        vista.mostrar_estado_robot(robot)
-        vista.mostrar_vivienda(vivienda)
-        vista.mostrar_interfaz(robot, vivienda)
+        vista.dibujar(reproductor.robot, reproductor.vivienda, reproductor.cargador,
+                      reproductor.estado, reproductor.multiplicador)
+        while ejecutar_fotograma(reproductor, vista, reloj.tick(60) / 1000):
+            pass
     finally:
-        vista.cerrar()
+        try:
+            reproductor.cerrar()
+        finally:
+            vista.cerrar()
 
 
 if __name__ == "__main__":

@@ -14,7 +14,8 @@ class Vista:
     def __init__(self):
         self.pantalla = None
         self.fuentes = {}
-        self.desplazamiento = [0, 0]
+        self.reiniciar_presentacion()
+        self.botones = {}
 
     def _inicializar(self):
         if self.pantalla is not None:
@@ -25,7 +26,6 @@ class Vista:
         tamano = (min(1280, escritorio.current_w), min(900, escritorio.current_h - 60))
         self.pantalla = pygame.display.set_mode(tamano, pygame.RESIZABLE)
         pygame.display.set_caption("Aspiradora inteligente · Monitor de vivienda")
-        self.reloj = pygame.time.Clock()
         for size in (14, 16, 18, 22, 30):
             self.fuentes[size] = pygame.font.SysFont("segoeui,dejavusans,arial", size)
 
@@ -75,16 +75,15 @@ class Vista:
         pygame.draw.rect(superficie, self.BORDE, rect, 1, border_radius=8)
         self._texto(superficie, f"{cuadrante.x}, {cuadrante.y}",
                     (rect.x + 6, rect.y + 3), 14)
-        self._texto(superficie, f"{cuadrante.suciedad:g}%",
+        self._texto(superficie, f"{cuadrante.suciedad:.1f}%",
                     (rect.x + 6, rect.bottom - 22), 14)
         if cuadrante.obstaculo:
             self._obstaculo(superficie, rect.center)
         if (robot.zona_actual == cuadrante.zona
                 and (robot.x, robot.y) == (cuadrante.x, cuadrante.y)):
             pygame.draw.rect(superficie, self.ACENTO, rect, 3, border_radius=8)
-            self._robot(superficie, rect.center, min(16, (rect.height - 38) // 2))
 
-    def _vivienda(self, superficie, area, vivienda, robot):
+    def _vivienda(self, superficie, area, vivienda, robot, cargador):
         """Calcula únicamente geometría visual, sin alterar zonas ni cuadrantes."""
         bloques = []
         ancho_contenido = area.width
@@ -106,6 +105,13 @@ class Vista:
             alto_contenido += alto
         limites = (max(0, ancho_contenido - area.width),
                    max(0, alto_contenido - area.height))
+        if self.zona_visible != robot.zona_actual:
+            for zona, min_x, min_y, paso, offset in bloques:
+                if zona.nombre == robot.zona_actual:
+                    self.desplazamiento = [
+                        (robot.pos_x - min_x) * paso - area.width / 2 + paso / 2,
+                        offset + 40 + (robot.pos_y - min_y) * paso - area.height / 2 + paso / 2]
+            self.zona_visible = robot.zona_actual
         for eje in (0, 1):
             self.desplazamiento[eje] = max(0, min(limites[eje], self.desplazamiento[eje]))
         clip = superficie.get_clip()
@@ -122,6 +128,18 @@ class Vista:
                                    paso - 6, paso - 6)
                 if rect.colliderect(area):
                     self._celda(superficie, rect, cuadrante, robot)
+                    posicion = (zona.nombre, cuadrante.x, cuadrante.y)
+                    if vivienda.conexiones.get(posicion):
+                        pygame.draw.rect(superficie, (80, 100, 190), rect, 2, border_radius=8)
+                        self._texto(superficie, "P", (rect.right - 18, rect.y + 3), 14)
+                    if posicion == (cargador.zona, cargador.x, cargador.y):
+                        pygame.draw.rect(superficie, self.ACENTO,
+                                         (rect.centerx - 19, rect.centery - 19, 38, 38), 3)
+                        self._texto(superficie, "Base", (rect.x + 4, rect.y + 18), 14)
+            if zona.nombre == robot.zona_actual:
+                centro = (round(x + (robot.pos_x - min_x) * paso + (paso - 6) / 2),
+                          round(y + 40 + (robot.pos_y - min_y) * paso + (paso - 6) / 2))
+                self._robot(superficie, centro)
         if not bloques:
             self._texto(superficie, "No hay zonas en la vivienda", area.topleft)
         superficie.set_clip(clip)
@@ -136,40 +154,59 @@ class Vista:
         if relleno.width:
             pygame.draw.rect(superficie, self.ACENTO, relleno, border_radius=4)
 
-    def _informacion(self, superficie, rect, robot, vivienda, permitir_inicio):
+    def _informacion(self, superficie, rect, robot, vivienda, estado, multiplicador):
         self._panel(superficie, rect)
-        x, y = rect.x + 24, rect.y + 24
+        x, y = rect.x + 24, rect.y + 18
         self._texto(superficie, "Estado del robot", (x, y), 22)
-        self._barra(superficie, x, y + 40, "Batería", robot.obtener_bateria())
-        self._barra(superficie, x, y + 120, "Velocidad", robot.velocidad)
+        self._barra(superficie, x, y + 32, "Batería", robot.bateria)
         cuadrante = robot.obtener_cuadrante_actual(vivienda)
         zona = vivienda.obtener_zona(robot.zona_actual)
-        datos = [("Zona actual", robot.zona_actual or "Sin zona"),
-                 ("Posición (x, y)", f"({robot.x}, {robot.y})"),
-                 ("Suciedad del cuadrante", f"{cuadrante.suciedad:.2f}%" if cuadrante else "No disponible"),
-                 ("Suciedad media de zona", f"{zona.calcular_suciedad():.2f}%" if zona else "No disponible")]
+        datos = [
+            ("Estado", robot.estado.value),
+            ("Velocidad fuzzy", f"{robot.velocidad:.2f}%"),
+            ("Potencia de aspiración", f"{robot.potencia:.2f}%"),
+            ("Habitación", robot.zona_actual or "Sin zona"),
+            ("Posición continua", f"({robot.pos_x:.2f}, {robot.pos_y:.2f})"),
+            ("Cuadrante lógico", f"({robot.x}, {robot.y})"),
+            ("Suciedad actual", f"{cuadrante.suciedad:.2f}%" if cuadrante else "N/D"),
+            ("Media de habitación", f"{zona.calcular_suciedad():.2f}%" if zona else "N/D"),
+        ]
         for indice, (etiqueta, valor) in enumerate(datos):
-            fila = y + 208 + indice * 54
+            fila = y + 110 + indice * 34
             self._texto(superficie, etiqueta, (x, fila), 14, self.SECUNDARIO)
-            # Los nombres largos se recortan solo en su representación.
             valor = str(valor)
-            while self.fuentes[18].size(valor)[0] > 232:
+            while self.fuentes[16].size(valor)[0] > 232:
                 valor = valor[:-2].rstrip("…") + "…"
-            self._texto(superficie, valor, (x, fila + 23), 18)
-        boton = pygame.Rect(x, rect.bottom - 80, 232, 44)
-        pygame.draw.rect(superficie, self.ACENTO if permitir_inicio else self.FONDO,
-                         boton, border_radius=10)
-        self._texto(superficie, "Iniciar limpieza" if permitir_inicio else "Ejecución finalizada",
-                    (boton.x + 16, boton.y + 11), 18,
-                    self.PANEL if permitir_inicio else self.TEXTO)
-        self._texto(superficie, "Estado inicial" if permitir_inicio else "Estado final del modelo",
-                    (x, rect.bottom - 28), 14, self.SECUNDARIO)
-        return boton
+            self._texto(superficie, valor, (x, fila + 15), 16)
+        fila = rect.bottom - 156
+        self._texto(superficie, f"{estado} · {multiplicador:g}×", (x, fila), 18)
+        principal = {"Preparado": ("iniciar", "Iniciar"),
+                     "Ejecutando": ("pausar", "Pausar"),
+                     "Pausado": ("reanudar", "Reanudar")}.get(estado, ("", estado))
+        controles = [(principal[0], principal[1], x, fila + 30, 112, bool(principal[0])),
+                     ("reiniciar", "Reiniciar", x + 120, fila + 30, 112, True),
+                     ("menos", "− Velocidad", x, fila + 76, 112, multiplicador > 0.25),
+                     ("mas", "+ Velocidad", x + 120, fila + 76, 112, multiplicador < 4)]
+        self.botones = {}
+        for accion, etiqueta, bx, by, ancho, activo in controles:
+            boton = pygame.Rect(bx, by, ancho, 38)
+            pygame.draw.rect(superficie, self.ACENTO if activo else self.FONDO,
+                             boton, border_radius=8)
+            self._texto(superficie, etiqueta, (bx + 8, by + 10), 14,
+                        self.PANEL if activo else self.SECUNDARIO)
+            if activo:
+                self.botones[accion] = boton
+        self._texto(superficie, "Espacio · R · +/− · Esc", (x, fila + 126), 14)
 
-    def _dibujar(self, robot, vivienda, permitir_inicio):
+    def dibujar(self, robot, vivienda, cargador, estado, multiplicador):
+        self._inicializar()
+        if self.pantalla.get_width() < 960 or self.pantalla.get_height() < 760:
+            self.pantalla = pygame.display.set_mode(
+                (max(960, self.pantalla.get_width()), max(760, self.pantalla.get_height())),
+                pygame.RESIZABLE)
         # Un lienzo mínimo mantiene la legibilidad en ventanas muy pequeñas.
         ancho, alto = self.pantalla.get_size()
-        lienzo = pygame.Surface((max(960, ancho), max(700, alto)))
+        lienzo = pygame.Surface((max(960, ancho), max(760, alto)))
         lienzo.fill(self.FONDO)
         w, h = lienzo.get_size()
         self._texto(lienzo, "Aspiradora inteligente", (24, 20), 30)
@@ -177,9 +214,9 @@ class Vista:
         mapa = pygame.Rect(24, 104, w - 352, h - 212)
         self._panel(lienzo, mapa)
         area = mapa.inflate(-32, -32)
-        self._vivienda(lienzo, area, vivienda, robot)
+        self._vivienda(lienzo, area, vivienda, robot, cargador)
         panel = pygame.Rect(w - 304, 104, 280, h - 128)
-        boton = self._informacion(lienzo, panel, robot, vivienda, permitir_inicio)
+        self._informacion(lienzo, panel, robot, vivienda, estado, multiplicador)
         leyenda = pygame.Rect(24, h - 92, mapa.width, 68)
         self._panel(lienzo, leyenda)
         x, y = leyenda.x + 24, leyenda.y + 22
@@ -191,40 +228,45 @@ class Vista:
                                          (390, (222, 181, 118), "Con suciedad")]:
             pygame.draw.rect(lienzo, color, (x + offset, y - 4, 18, 18), border_radius=4)
             self._texto(lienzo, etiqueta, (x + offset + 26, y - 6), 14)
-        self._texto(lienzo, "Desplazar mapa: rueda / Mayús + rueda / flechas",
+        self._texto(lienzo, "Mapa: rueda / Mayús / flechas · P: conexión real",
                     (x, y + 19), 14, self.SECUNDARIO)
         self.pantalla.blit(lienzo, (0, 0))
         pygame.display.flip()
-        return boton
 
-    def mostrar_interfaz(self, robot, vivienda, permitir_inicio=False):
-        self._inicializar()
-        # Mantener el panel accesible: el tamaño mínimo admite el mapa con scroll.
-        while True:
-            if self.pantalla.get_width() < 960 or self.pantalla.get_height() < 700:
+    def reiniciar_presentacion(self):
+        self.desplazamiento = [0, 0]
+        self.zona_visible = None
+
+    def recoger_acciones(self):
+        """Consume la cola de eventos una vez, sin avanzar la simulación."""
+        acciones = []
+        teclas = {pygame.K_SPACE: "alternar", pygame.K_r: "reiniciar",
+                  pygame.K_PLUS: "mas", pygame.K_EQUALS: "mas", pygame.K_KP_PLUS: "mas",
+                  pygame.K_MINUS: "menos", pygame.K_KP_MINUS: "menos",
+                  pygame.K_ESCAPE: "salir"}
+        for evento in pygame.event.get():
+            if evento.type == pygame.QUIT:
+                acciones.append("salir")
+            elif evento.type == pygame.VIDEORESIZE:
                 self.pantalla = pygame.display.set_mode(
-                    (max(960, self.pantalla.get_width()), max(700, self.pantalla.get_height())),
-                    pygame.RESIZABLE)
-            boton = self._dibujar(robot, vivienda, permitir_inicio)
-            for evento in pygame.event.get():
-                if evento.type == pygame.QUIT:
-                    return "salir"
-                if evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:
-                    if permitir_inicio and boton.collidepoint(evento.pos):
-                        return "iniciar"
-                if evento.type == pygame.MOUSEWHEEL:
-                    eje = 0 if pygame.key.get_mods() & pygame.KMOD_SHIFT else 1
-                    self.desplazamiento[eje] -= evento.y * 40
-                    self.desplazamiento[0] -= evento.x * 40
-                if evento.type == pygame.KEYDOWN:
-                    if evento.key == pygame.K_ESCAPE:
-                        return "salir"
-                    desplazamientos = {pygame.K_LEFT: (0, -40), pygame.K_RIGHT: (0, 40),
-                                       pygame.K_UP: (1, -40), pygame.K_DOWN: (1, 40)}
-                    if evento.key in desplazamientos:
-                        eje, cantidad = desplazamientos[evento.key]
-                        self.desplazamiento[eje] += cantidad
-            self.reloj.tick(30)
+                    (max(960, evento.w), max(760, evento.h)), pygame.RESIZABLE)
+            elif evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:
+                for accion, boton in self.botones.items():
+                    if boton.collidepoint(evento.pos):
+                        acciones.append(accion)
+            elif evento.type == pygame.MOUSEWHEEL:
+                eje = 0 if pygame.key.get_mods() & pygame.KMOD_SHIFT else 1
+                self.desplazamiento[eje] -= evento.y * 40
+                self.desplazamiento[0] -= evento.x * 40
+            elif evento.type == pygame.KEYDOWN:
+                if evento.key in teclas:
+                    acciones.append(teclas[evento.key])
+                desplazamientos = {pygame.K_LEFT: (0, -40), pygame.K_RIGHT: (0, 40),
+                                   pygame.K_UP: (1, -40), pygame.K_DOWN: (1, 40)}
+                if evento.key in desplazamientos:
+                    eje, cantidad = desplazamientos[evento.key]
+                    self.desplazamiento[eje] += cantidad
+        return acciones
 
     def cerrar(self):
         pygame.quit()

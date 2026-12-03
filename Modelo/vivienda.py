@@ -55,8 +55,21 @@ class Vivienda:
         cuadrante.obstaculo = obstaculo
         return True
 
-    def conectar_zonas(self, zona1, x1, y1, zona2, x2, y2):
+    def es_borde(self, nombre_zona, x, y):
+        zona = self.obtener_zona(nombre_zona)
 
+        if zona is None or not zona.cuadrantes:
+            return False
+
+        if self.obtener_cuadrante(nombre_zona, x, y) is None:
+            return False
+
+        max_x = max(c.x for c in zona.cuadrantes)
+        max_y = max(c.y for c in zona.cuadrantes)
+
+        return x in (0, max_x) or y in (0, max_y)
+
+    def conectar_zonas(self, zona1, x1, y1, zona2, x2, y2):
         # Las zonas deben ser diferentes
         if zona1 == zona2:
             return False
@@ -71,7 +84,9 @@ class Vivienda:
 
             if cuadrante is None or cuadrante.obstaculo:
                 return False
-
+            
+            if not self.es_borde(*posicion):
+                return False
         # Crear una conexión bidireccional
         if destino not in self.conexiones.get(origen, []):
 

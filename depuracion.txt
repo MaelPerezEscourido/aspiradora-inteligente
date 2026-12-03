@@ -1,0 +1,440 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.13.2)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+
+Objetivo: ('Salon', 0, 0)
+Ruta calculada: []
+
+Objetivo: ('Salon', 2, 0)
+Ruta calculada: [('Salon', 0, 1), ('Salon', 1, 1), ('Salon', 2, 1), ('Salon', 2, 0)]
+
+Objetivo: ('Salon', 3, 0)
+Ruta calculada: [('Salon', 3, 0)]
+
+Objetivo: ('Salon', 4, 0)
+Ruta calculada: [('Salon', 4, 0)]
+
+Objetivo: ('Salon', 5, 0)
+Ruta calculada: [('Salon', 5, 0)]
+
+Objetivo: ('Salon', 6, 0)
+Ruta calculada: [('Salon', 6, 0)]
+
+Objetivo: ('Salon', 7, 0)
+Ruta calculada: [('Salon', 7, 0)]
+
+Objetivo: ('Salon', 7, 1)
+Ruta calculada: [('Salon', 7, 1)]
+
+Objetivo: ('Salon', 6, 1)
+Ruta calculada: [('Salon', 6, 1)]
+
+Objetivo: ('Salon', 5, 1)
+Ruta calculada: [('Salon', 5, 1)]
+
+Objetivo: ('Salon', 4, 1)
+Ruta calculada: [('Salon', 4, 1)]
+
+Objetivo: ('Salon', 0, 2)
+Ruta calculada: [('Salon', 4, 2), ('Salon', 3, 2), ('Salon', 2, 2), ('Salon', 1, 2), ('Salon', 0, 2)]
+
+REGRESANDO A LA BASE
+Ruta: [('Salon', 0, 1), ('Salon', 0, 0)]
+BaterÝa necesaria: 1.00%
+Robot en Salon, cuadrante (0, 1)
+Robot en Salon, cuadrante (0, 0)
+Robot en la base de carga.
+
+RECARGANDO BATER═A
+BaterÝa inicial: 9.42%
+BaterÝa recargada: 100.00%
+Reanudando limpieza automßtica.
+
+Objetivo: ('Salon', 6, 2)
+Ruta calculada: [('Salon', 0, 1), ('Salon', 1, 1), ('Salon', 2, 1), ('Salon', 2, 2), ('Salon', 3, 2), ('Salon', 4, 2), ('Salon', 4, 3), ('Salon', 5, 3), ('Salon', 6, 3), ('Salon', 6, 2)]
+
+Objetivo: ('Salon', 7, 2)
+Ruta calculada: [('Salon', 7, 2)]
+
+Objetivo: ('Salon', 7, 3)
+Ruta calculada: [('Salon', 7, 3)]
+
+Objetivo: ('Salon', 3, 3)
+Ruta calculada: [('Salon', 6, 3), ('Salon', 5, 3), ('Salon', 4, 3), ('Salon', 3, 3)]
+
+Objetivo: ('Salon', 2, 3)
+Ruta calculada: [('Salon', 2, 3)]
+
+Objetivo: ('Salon', 1, 3)
+Ruta calculada: [('Salon', 1, 3)]
+
+Objetivo: ('Salon', 0, 3)
+Ruta calculada: [('Salon', 0, 3)]
+
+Objetivo: ('Salon', 0, 4)
+Ruta calculada: [('Salon', 0, 4)]
+
+Objetivo: ('Salon', 1, 4)
+Ruta calculada: [('Salon', 1, 4)]
+
+Objetivo: ('Salon', 3, 4)
+Ruta calculada: [('Salon', 1, 5), ('Salon', 2, 5), ('Salon', 3, 5), ('Salon', 3, 4)]
+
+Objetivo: ('Salon', 4, 4)
+Ruta calculada: [('Salon', 4, 4)]
+
+Objetivo: ('Salon', 5, 4)
+Ruta calculada: [('Salon', 5, 4)]
+
+Objetivo: ('Salon', 6, 4)
+Ruta calculada: [('Salon', 6, 4)]
+
+Objetivo: ('Salon', 7, 4)
+Ruta calculada: [('Salon', 7, 4)]
+
+Objetivo: ('Salon', 7, 5)
+Ruta calculada: [('Salon', 7, 5)]
+
+Objetivo: ('Salon', 5, 5)
+Ruta calculada: [('Salon', 7, 6), ('Salon', 6, 6), ('Salon', 5, 6), ('Salon', 5, 5)]
+
+Objetivo: ('Salon', 4, 5)
+Ruta calculada: [('Salon', 4, 5)]
+
+Objetivo: ('Salon', 0, 5)
+Ruta calculada: [('Salon', 3, 5), ('Salon', 2, 5), ('Salon', 1, 5), ('Salon', 0, 5)]
+
+Objetivo: ('Salon', 0, 6)
+Ruta calculada: [('Salon', 0, 6)]
+
+Objetivo: ('Salon', 1, 6)
+Ruta calculada: [('Salon', 1, 6)]
+
+Objetivo: ('Salon', 2, 6)
+Ruta calculada: [('Salon', 2, 6)]
+
+Objetivo: ('Salon', 3, 6)
+Ruta calculada: [('Salon', 3, 6)]
+
+Objetivo: ('Salon', 7, 7)
+Ruta calculada: [('Salon', 3, 7), ('Salon', 4, 7), ('Salon', 5, 7), ('Salon', 6, 7), ('Salon', 7, 7)]
+
+Objetivo: ('Salon', 2, 7)
+Ruta calculada: [('Salon', 6, 7), ('Salon', 5, 7), ('Salon', 4, 7), ('Salon', 3, 7), ('Salon', 2, 7)]
+
+Objetivo: ('Salon', 1, 7)
+Ruta calculada: [('Salon', 1, 7)]
+
+Objetivo: ('Salon', 0, 7)
+Ruta calculada: [('Salon', 0, 7)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 0, 7)
+Objetivo elegido: ('Salon', 0, 7)
+Ruta elegida: []
+Cuadrante: ('Salon', 5, 0) | Suciedad: 1.06 | Distancia: 12 | Visitado: False
+Cuadrante: ('Salon', 7, 1) | Suciedad: 19.66 | Distancia: 13 | Visitado: False
+Cuadrante: ('Salon', 6, 1) | Suciedad: 13.52 | Distancia: 12 | Visitado: False
+Cuadrante: ('Salon', 5, 1) | Suciedad: 5.95 | Distancia: 11 | Visitado: False
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 7, 3) | Suciedad: 1.19 | Distancia: 11 | Visitado: False
+Cuadrante: ('Salon', 1, 3) | Suciedad: 11.18 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 4, 4) | Suciedad: 0.77 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 6, 4) | Suciedad: 3.56 | Distancia: 9 | Visitado: False
+Cuadrante: ('Salon', 5, 5) | Suciedad: 4.47 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 0, 6) | Suciedad: 3.66 | Distancia: 1 | Visitado: False
+Cuadrante: ('Salon', 2, 6) | Suciedad: 4.34 | Distancia: 3 | Visitado: False
+Cuadrante: ('Salon', 3, 6) | Suciedad: 10.76 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 0, 7) | Suciedad: 38.05 | Distancia: 0 | Visitado: False
+
+Objetivo: ('Salon', 0, 7)
+Ruta calculada: []
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 0, 7)
+Objetivo elegido: ('Salon', 0, 6)
+Ruta elegida: [('Salon', 0, 6)]
+Cuadrante: ('Salon', 5, 0) | Suciedad: 1.06 | Distancia: 12 | Visitado: False
+Cuadrante: ('Salon', 7, 1) | Suciedad: 19.66 | Distancia: 13 | Visitado: False
+Cuadrante: ('Salon', 6, 1) | Suciedad: 13.52 | Distancia: 12 | Visitado: False
+Cuadrante: ('Salon', 5, 1) | Suciedad: 5.95 | Distancia: 11 | Visitado: False
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 7, 3) | Suciedad: 1.19 | Distancia: 11 | Visitado: False
+Cuadrante: ('Salon', 1, 3) | Suciedad: 11.18 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 4, 4) | Suciedad: 0.77 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 6, 4) | Suciedad: 3.56 | Distancia: 9 | Visitado: False
+Cuadrante: ('Salon', 5, 5) | Suciedad: 4.47 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 0, 6) | Suciedad: 3.66 | Distancia: 1 | Visitado: False
+Cuadrante: ('Salon', 2, 6) | Suciedad: 4.34 | Distancia: 3 | Visitado: False
+Cuadrante: ('Salon', 3, 6) | Suciedad: 10.76 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 0, 7) | Suciedad: 11.12 | Distancia: 0 | Visitado: True
+
+Objetivo: ('Salon', 0, 6)
+Ruta calculada: [('Salon', 0, 6)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 0, 6)
+Objetivo elegido: ('Salon', 2, 6)
+Ruta elegida: [('Salon', 1, 6), ('Salon', 2, 6)]
+Cuadrante: ('Salon', 5, 0) | Suciedad: 1.06 | Distancia: 11 | Visitado: False
+Cuadrante: ('Salon', 7, 1) | Suciedad: 19.66 | Distancia: 12 | Visitado: False
+Cuadrante: ('Salon', 6, 1) | Suciedad: 13.52 | Distancia: 11 | Visitado: False
+Cuadrante: ('Salon', 5, 1) | Suciedad: 5.95 | Distancia: 10 | Visitado: False
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 7, 3) | Suciedad: 1.19 | Distancia: 10 | Visitado: False
+Cuadrante: ('Salon', 1, 3) | Suciedad: 11.18 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 3 | Visitado: False
+Cuadrante: ('Salon', 4, 4) | Suciedad: 0.77 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 6, 4) | Suciedad: 3.56 | Distancia: 8 | Visitado: False
+Cuadrante: ('Salon', 5, 5) | Suciedad: 4.47 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 2, 6) | Suciedad: 4.34 | Distancia: 2 | Visitado: False
+Cuadrante: ('Salon', 3, 6) | Suciedad: 10.76 | Distancia: 3 | Visitado: False
+
+Objetivo: ('Salon', 2, 6)
+Ruta calculada: [('Salon', 1, 6), ('Salon', 2, 6)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 2, 6)
+Objetivo elegido: ('Salon', 3, 6)
+Ruta elegida: [('Salon', 3, 6)]
+Cuadrante: ('Salon', 5, 0) | Suciedad: 1.06 | Distancia: 9 | Visitado: False
+Cuadrante: ('Salon', 7, 1) | Suciedad: 19.66 | Distancia: 10 | Visitado: False
+Cuadrante: ('Salon', 6, 1) | Suciedad: 13.52 | Distancia: 9 | Visitado: False
+Cuadrante: ('Salon', 5, 1) | Suciedad: 5.95 | Distancia: 8 | Visitado: False
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 7, 3) | Suciedad: 1.19 | Distancia: 8 | Visitado: False
+Cuadrante: ('Salon', 1, 3) | Suciedad: 11.18 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 4, 4) | Suciedad: 0.77 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 6, 4) | Suciedad: 3.56 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 5, 5) | Suciedad: 4.47 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 3, 6) | Suciedad: 10.76 | Distancia: 1 | Visitado: False
+
+Objetivo: ('Salon', 3, 6)
+Ruta calculada: [('Salon', 3, 6)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 3, 6)
+Objetivo elegido: ('Salon', 5, 5)
+Ruta elegida: [('Salon', 3, 5), ('Salon', 4, 5), ('Salon', 5, 5)]
+Cuadrante: ('Salon', 5, 0) | Suciedad: 1.06 | Distancia: 8 | Visitado: False
+Cuadrante: ('Salon', 7, 1) | Suciedad: 19.66 | Distancia: 9 | Visitado: False
+Cuadrante: ('Salon', 6, 1) | Suciedad: 13.52 | Distancia: 8 | Visitado: False
+Cuadrante: ('Salon', 5, 1) | Suciedad: 5.95 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 7, 3) | Suciedad: 1.19 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 1, 3) | Suciedad: 11.18 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 4, 4) | Suciedad: 0.77 | Distancia: 3 | Visitado: False
+Cuadrante: ('Salon', 6, 4) | Suciedad: 3.56 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 5, 5) | Suciedad: 4.47 | Distancia: 3 | Visitado: False
+
+Objetivo: ('Salon', 5, 5)
+Ruta calculada: [('Salon', 3, 5), ('Salon', 4, 5), ('Salon', 5, 5)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 5, 5)
+Objetivo elegido: ('Salon', 6, 4)
+Ruta elegida: [('Salon', 5, 4), ('Salon', 6, 4)]
+Cuadrante: ('Salon', 5, 0) | Suciedad: 1.06 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 7, 1) | Suciedad: 19.66 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 6, 1) | Suciedad: 13.52 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 5, 1) | Suciedad: 5.95 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 8 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 7, 3) | Suciedad: 1.19 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 1, 3) | Suciedad: 11.18 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 4, 4) | Suciedad: 0.77 | Distancia: 2 | Visitado: False
+Cuadrante: ('Salon', 6, 4) | Suciedad: 3.56 | Distancia: 2 | Visitado: False
+
+Objetivo: ('Salon', 6, 4)
+Ruta calculada: [('Salon', 5, 4), ('Salon', 6, 4)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 6, 4)
+Objetivo elegido: ('Salon', 7, 3)
+Ruta elegida: [('Salon', 7, 4), ('Salon', 7, 3)]
+Cuadrante: ('Salon', 5, 0) | Suciedad: 1.06 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 7, 1) | Suciedad: 19.66 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 6, 1) | Suciedad: 13.52 | Distancia: 3 | Visitado: False
+Cuadrante: ('Salon', 5, 1) | Suciedad: 5.95 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 8 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 7, 3) | Suciedad: 1.19 | Distancia: 2 | Visitado: False
+Cuadrante: ('Salon', 1, 3) | Suciedad: 11.18 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 4, 4) | Suciedad: 0.77 | Distancia: 2 | Visitado: False
+
+Objetivo: ('Salon', 7, 3)
+Ruta calculada: [('Salon', 7, 4), ('Salon', 7, 3)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 7, 3)
+Objetivo elegido: ('Salon', 7, 1)
+Ruta elegida: [('Salon', 7, 2), ('Salon', 7, 1)]
+Cuadrante: ('Salon', 5, 0) | Suciedad: 1.06 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 7, 1) | Suciedad: 19.66 | Distancia: 2 | Visitado: False
+Cuadrante: ('Salon', 6, 1) | Suciedad: 13.52 | Distancia: 3 | Visitado: False
+Cuadrante: ('Salon', 5, 1) | Suciedad: 5.95 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 8 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 1, 3) | Suciedad: 11.18 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 4, 4) | Suciedad: 0.77 | Distancia: 4 | Visitado: False
+
+Objetivo: ('Salon', 7, 1)
+Ruta calculada: [('Salon', 7, 2), ('Salon', 7, 1)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 7, 1)
+Objetivo elegido: ('Salon', 6, 1)
+Ruta elegida: [('Salon', 6, 1)]
+Cuadrante: ('Salon', 5, 0) | Suciedad: 1.06 | Distancia: 3 | Visitado: False
+Cuadrante: ('Salon', 6, 1) | Suciedad: 13.52 | Distancia: 1 | Visitado: False
+Cuadrante: ('Salon', 5, 1) | Suciedad: 5.95 | Distancia: 2 | Visitado: False
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 8 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 1, 3) | Suciedad: 11.18 | Distancia: 8 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 9 | Visitado: False
+Cuadrante: ('Salon', 4, 4) | Suciedad: 0.77 | Distancia: 6 | Visitado: False
+
+Objetivo: ('Salon', 6, 1)
+Ruta calculada: [('Salon', 6, 1)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 6, 1)
+Objetivo elegido: ('Salon', 5, 1)
+Ruta elegida: [('Salon', 5, 1)]
+Cuadrante: ('Salon', 5, 0) | Suciedad: 1.06 | Distancia: 2 | Visitado: False
+Cuadrante: ('Salon', 5, 1) | Suciedad: 5.95 | Distancia: 1 | Visitado: False
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 1, 3) | Suciedad: 11.18 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 8 | Visitado: False
+Cuadrante: ('Salon', 4, 4) | Suciedad: 0.77 | Distancia: 5 | Visitado: False
+
+Objetivo: ('Salon', 5, 1)
+Ruta calculada: [('Salon', 5, 1)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 5, 1)
+Objetivo elegido: ('Salon', 5, 0)
+Ruta elegida: [('Salon', 5, 0)]
+Cuadrante: ('Salon', 5, 0) | Suciedad: 1.06 | Distancia: 1 | Visitado: False
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 1, 3) | Suciedad: 11.18 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 4, 4) | Suciedad: 0.77 | Distancia: 4 | Visitado: False
+
+Objetivo: ('Salon', 5, 0)
+Ruta calculada: [('Salon', 5, 0)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 5, 0)
+Objetivo elegido: ('Salon', 4, 4)
+Ruta elegida: [('Salon', 4, 0), ('Salon', 4, 1), ('Salon', 4, 2), ('Salon', 4, 3), ('Salon', 4, 4)]
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 1, 3) | Suciedad: 11.18 | Distancia: 7 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 8 | Visitado: False
+Cuadrante: ('Salon', 4, 4) | Suciedad: 0.77 | Distancia: 5 | Visitado: False
+
+Objetivo: ('Salon', 4, 4)
+Ruta calculada: [('Salon', 4, 0), ('Salon', 4, 1), ('Salon', 4, 2), ('Salon', 4, 3), ('Salon', 4, 4)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 4, 4)
+Objetivo elegido: ('Salon', 1, 3)
+Ruta elegida: [('Salon', 3, 4), ('Salon', 3, 3), ('Salon', 2, 3), ('Salon', 1, 3)]
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 6 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 5 | Visitado: False
+Cuadrante: ('Salon', 1, 3) | Suciedad: 11.18 | Distancia: 4 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 5 | Visitado: False
+
+Objetivo: ('Salon', 1, 3)
+Ruta calculada: [('Salon', 3, 4), ('Salon', 3, 3), ('Salon', 2, 3), ('Salon', 1, 3)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 1, 3)
+Objetivo elegido: ('Salon', 1, 2)
+Ruta elegida: [('Salon', 1, 2)]
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 2 | Visitado: False
+Cuadrante: ('Salon', 1, 2) | Suciedad: 21.75 | Distancia: 1 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 1 | Visitado: False
+
+Objetivo: ('Salon', 1, 2)
+Ruta calculada: [('Salon', 1, 2)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 1, 2)
+Objetivo elegido: ('Salon', 0, 2)
+Ruta elegida: [('Salon', 0, 2)]
+Cuadrante: ('Salon', 0, 2) | Suciedad: 24.43 | Distancia: 1 | Visitado: False
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 2 | Visitado: False
+
+Objetivo: ('Salon', 0, 2)
+Ruta calculada: [('Salon', 0, 2)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Salon', 0, 2)
+Objetivo elegido: ('Salon', 0, 3)
+Ruta elegida: [('Salon', 0, 3)]
+Cuadrante: ('Salon', 0, 3) | Suciedad: 4.81 | Distancia: 1 | Visitado: False
+
+Objetivo: ('Salon', 0, 3)
+Ruta calculada: [('Salon', 0, 3)]
+
+Objetivo: ('Cocina', 0, 0)
+Ruta calculada: [('Salon', 1, 3), ('Salon', 2, 3), ('Salon', 3, 3), ('Salon', 4, 3), ('Salon', 5, 3), ('Salon', 6, 3), ('Salon', 7, 3), ('Cocina', 0, 1), ('Cocina', 0, 0)]
+
+Objetivo: ('Cocina', 1, 0)
+Ruta calculada: [('Cocina', 1, 0)]
+
+Objetivo: ('Cocina', 1, 1)
+Ruta calculada: [('Cocina', 1, 1)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Cocina', 1, 1)
+Objetivo elegido: ('Cocina', 1, 0)
+Ruta elegida: [('Cocina', 1, 0)]
+Cuadrante: ('Cocina', 0, 0) | Suciedad: 21.15 | Distancia: 2 | Visitado: False
+Cuadrante: ('Cocina', 1, 0) | Suciedad: 17.44 | Distancia: 1 | Visitado: False
+
+Objetivo: ('Cocina', 1, 0)
+Ruta calculada: [('Cocina', 1, 0)]
+
+--- DECISIËN DEL ROBOT ---
+Posici¾n actual: ('Cocina', 1, 0)
+Objetivo elegido: ('Cocina', 0, 0)
+Ruta elegida: [('Cocina', 0, 0)]
+Cuadrante: ('Cocina', 0, 0) | Suciedad: 21.15 | Distancia: 1 | Visitado: False
+
+Objetivo: ('Cocina', 0, 0)
+Ruta calculada: [('Cocina', 0, 0)]
+
+Toda la vivienda estß limpia.
+
+REGRESANDO A LA BASE
+Ruta: [('Cocina', 0, 1), ('Salon', 7, 3), ('Salon', 6, 3), ('Salon', 5, 3), ('Salon', 4, 3), ('Salon', 3, 3), ('Salon', 2, 3), ('Salon', 1, 3), ('Salon', 0, 3), ('Salon', 0, 2), ('Salon', 0, 1), ('Salon', 0, 0)]
+BaterÝa necesaria: 6.00%
+Robot en Cocina, cuadrante (0, 1)
+Robot en Salon, cuadrante (7, 3)
+Robot en Salon, cuadrante (6, 3)
+Robot en Salon, cuadrante (5, 3)
+Robot en Salon, cuadrante (4, 3)
+Robot en Salon, cuadrante (3, 3)
+Robot en Salon, cuadrante (2, 3)
+Robot en Salon, cuadrante (1, 3)
+Robot en Salon, cuadrante (0, 3)
+Robot en Salon, cuadrante (0, 2)
+Robot en Salon, cuadrante (0, 1)
+Robot en Salon, cuadrante (0, 0)
+Robot en la base de carga.

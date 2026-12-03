@@ -25,6 +25,16 @@ class Robot:
         self.pos_y = 0.0
         self.velocidad = 0
         self.potencia = 0
+        self.suciedad_detectada = {}
+        self.zona_limpieza = None
+        # Objetivos completados durante la pasada actual
+        self.objetivos_pasada = set()
+        # Sentido del recorrido de cobertura
+        self.sentido_pasada = 1
+        # Objetivo pendiente antes de regresar al cargador
+        self.objetivo_pendiente = None
+        # Número de pasada en la habitación actual
+        self.numero_pasada = 1
 
     def actualizar_posicion(self, zona, x, y):
         self.zona_actual = zona
