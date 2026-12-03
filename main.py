@@ -58,7 +58,7 @@ def ejecutar_fotograma(reproductor, vista, segundos):
     # El tiempo anterior a una acción no pertenece al nuevo estado.
     reproductor.actualizar(0 if acciones else segundos)
     vista.dibujar(reproductor.robot, reproductor.vivienda, reproductor.cargador,
-                  reproductor.estado, reproductor.multiplicador)
+                  reproductor.estado, reproductor.multiplicador, reproductor.controlador.calcular_ruta)
     return True
 
 
@@ -68,7 +68,7 @@ def main():
     reloj = pygame.time.Clock()
     try:
         vista.dibujar(reproductor.robot, reproductor.vivienda, reproductor.cargador,
-                      reproductor.estado, reproductor.multiplicador)
+                      reproductor.estado, reproductor.multiplicador, reproductor.controlador.calcular_ruta)
         while ejecutar_fotograma(reproductor, vista, reloj.tick(60) / 1000):
             pass
     finally:

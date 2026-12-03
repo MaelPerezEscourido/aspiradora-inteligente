@@ -23,8 +23,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-La aplicación abre un monitor Pygame por cuadrículas. Pulsa **Iniciar** para comenzar.
-La perspectiva isométrica queda para una fase posterior.
+La aplicación abre una vivienda isométrica en Pygame. Pulsa **Iniciar** para comenzar.
+El salón y la cocina del escenario inicial comparten la puerta entre `Salon (7, 3)`
+y `Cocina (0, 1)`. Los seis muebles ocupan los seis obstáculos del salón.
 
 | Acción | Control |
 |---|---|
@@ -32,13 +33,25 @@ La perspectiva isométrica queda para una fase posterior.
 | Reiniciar con el escenario original | Reiniciar o R |
 | Aumentar / disminuir reproducción | Botones de velocidad o + / − |
 | Desplazar mapa | Rueda, Mayús + rueda o flechas |
+| Ampliar / reducir el plano | + y − dentro del plano |
+| Recuperar el encuadre inicial | Inicio (Home) |
+| Mostrar cuadrícula / porcentajes de suciedad / ruta | Botones de capas o G / N / T |
 | Salir | Cerrar ventana o Escape |
 
-El monitor muestra batería, velocidad fuzzy, potencia, suciedad, habitación,
-posición continua y cuadrante lógico. La base aparece señalada y los cuadrantes
-con conexiones reales tienen borde azul y una `P`. Al cambiar de habitación se
-ajusta el desplazamiento para mostrar el robot; el resto del tiempo se puede
-desplazar el mapa manualmente. La ventana admite redimensionado desde 960 × 760.
+El panel lee batería, velocidad fuzzy, potencia, suciedad, habitación y posiciones
+directamente del modelo. La limpieza global mide la fracción de la suciedad inicial
+retirada de los cuadrantes sin obstáculos. El contador suma las recargas completadas
+al pasar de `CARGAR` a `BUSCAR_ZONA`. Un rayo identifica la carga en la base.
+Con la capa de ruta activa, la vista consulta el BFS existente entre el cuadrante
+lógico y el objetivo pendiente durante la navegación, o la base durante el regreso.
+El trazo se actualiza al cambiar de cuadrante u objetivo.
+
+La proyección 2:1 conserva las coordenadas locales de cada zona y admite giros de
+90° para alinear los extremos de las conexiones. Los componentes independientes se
+dibujan por separado. Cuando varias conexiones forman un grafo que la distribución
+no consigue encajar, ambas puertas del enlace llevan el mismo número. Los muros
+delanteros se muestran en sección para dejar visible el recorrido. Los materiales,
+los muebles y la iluminación se generan localmente con Pygame.
 
 ## Organización
 
@@ -57,11 +70,14 @@ Modelo/
         reglas.py           # 18 reglas de limpieza y 4 de autonomía
         controlador_fuzzy.py
 Vista/
-    vista.py                # Renderizado Pygame y recogida de acciones
+    plano.py                # Distribución, puertas y proyección
+    escena.py               # Materiales, mobiliario y composición por profundidad
+    vista.py                # Ventana, telemetría, animación y controles
 main.py                     # Fábrica de escenario y bucle de eventos
 tests/
     test_prototipo.py       # Pruebas de regresión
     test_integracion_grafica.py # Reproducción y eventos Pygame
+    test_vista_isometrica.py    # Geometría, capas y telemetría de la vista
 requirements.txt
 ```
 
@@ -102,7 +118,8 @@ bloques `finally`. La ventana sigue abierta tras `FINALIZADO` o `ERROR` del Mode
 `CARGAR` permanece visible durante un segundo de reproducción (también pausable).
 Durante esa espera la batería conserva el valor del Modelo. Al avanzar de nuevo,
 el cargador la lleva instantáneamente al 100 %. Los cambios de habitación también
-son instantáneos y siguen exclusivamente las conexiones del Modelo.
+son instantáneos en el modelo. La vista interpola entre muestras contiguas
+durante la reproducción y congela la animación en pausa.
 
 ### Uso directo del controlador progresivo
 
@@ -188,6 +205,29 @@ toda la simulación. No requieren una pantalla ni esperas reales. En PowerShell:
 Para comprobar visualmente, iniciar la aplicación y observar navegación, limpieza,
 cambio de habitación, regreso, recarga y finalización; probar pausa, reinicio,
 velocidad, desplazamiento y cierre durante el movimiento.
+
+### Referencia de la migración isométrica
+
+| Ejecución | Pasan | Fallan |
+|---|---:|---:|
+| 22 pruebas originales antes de modificar la vista | 15 | 7 |
+| Las mismas 22 pruebas tras la integración | 15 | 7 |
+| 5 pruebas nuevas de plano, capas y telemetría | 5 | 0 |
+
+Los siete fallos originales se reprodujeron en las mismas aserciones.
+
+- En `test_prototipo.py` fallan `test_movimiento_progresivo`,
+  `test_prioridad_de_zona`, `test_recarga_antes_de_salir` y `test_recarga_durante_limpieza`.
+- En `test_integracion_grafica.py` fallan `test_eventos_y_dibujo_durante_toda_la_simulacion`,
+  `test_recarga_visible_pausable_y_sin_bateria_inventada` y
+  `test_reiniciar_y_cerrar_liberan_generadores_delegados`.
+
+En el escenario de `main.py` se compararon los 1.984 avances del generador de
+referencia con los fotogramas de la nueva vista con la capa de ruta activa. La
+traza de estados, posiciones, batería, velocidad, potencia, objetivo, memoria de
+suciedad y suciedad de cada cuadrante produjo el mismo SHA-256 en las dos ejecuciones
+(`6b8221ad15539a0c0b983aa08d34777cf315b713454ccfde6e9a6607ba3862b3`).
+El robot completó una recarga y terminó en la base con un 4,612 % de batería.
 
 ## Simplificaciones del prototipo
 
