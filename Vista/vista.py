@@ -237,7 +237,7 @@ class Vista:
             if lx+ancho > area.right-72:
                 break
             self._caja((lx, area.y+11, ancho, 24), BLANCO, LINEA, 6)
-            color = ((189, 144, 99), (123, 163, 145), (160, 128, 98))[estilo]
+            color = ((189, 144, 99), (123, 163, 145), (160, 128, 98), (143, 158, 173))[estilo]
             pygame.draw.circle(self.lienzo, color, (lx+11, area.y+23), 4)
             self._texto(etiqueta, lx+20, area.y+13, 13, TINTA, "negrita", limite=ancho-24)
             lx += ancho+6

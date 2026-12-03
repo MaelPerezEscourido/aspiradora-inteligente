@@ -21,23 +21,69 @@ def crear_escenario():
     vivienda.obtener_cuadrante("Salon", 1, 0).establecer_suciedad(30)
     vivienda.obtener_cuadrante("Salon", 0, 1).establecer_suciedad(90)
 
-    # Colocar un obstáculo en el cuadrante (1, 0)
     for x, y in [(1, 0), (3, 1), (5, 2), (2, 4), (6, 5), (4, 6)]:
         vivienda.establecer_obstaculo("Salon", x, y)
 
     # Crear una segunda habitación
-    vivienda.agregar_zona("Cocina", 2, 2)
+    vivienda.agregar_zona("Cocina", 3, 5)
 
     # Asignar suciedad a la cocina
-    vivienda.obtener_cuadrante("Cocina", 0, 0).establecer_suciedad(100)
-    vivienda.obtener_cuadrante("Cocina", 1, 0).establecer_suciedad(95)
-    vivienda.obtener_cuadrante("Cocina", 0, 1).establecer_suciedad(40)
+    for cuadrante in vivienda.obtener_zona("Cocina").cuadrantes:
+        cuadrante.establecer_suciedad(
+            ((2 * cuadrante.x + 5 * cuadrante.y + 4) % 11) * 10
+        )
+
+    # Mobiliario de la cocina
+    for x, y in [(1, 0), (2, 0), (3, 0), (3, 2), (4, 2)]:
+        vivienda.obtener_cuadrante("Cocina", x, y).establecer_suciedad(0)
+        vivienda.establecer_obstaculo("Cocina", x, y)
 
     # Conectar las habitaciones
     vivienda.conectar_zonas(
         "Salon", 7, 3,
         "Cocina", 0, 1
     )
+
+    # Crear pasillo
+    vivienda.agregar_zona("Pasillo", 4, 2)
+
+    # Asignar suciedad al pasillo
+    for cuadrante in vivienda.obtener_zona("Pasillo").cuadrantes:
+        cuadrante.establecer_suciedad(
+            20 + ((3 * cuadrante.x + 2 * cuadrante.y + 1) % 9) * 10
+        )
+
+    # Conectar el salón con el pasillo
+    vivienda.conectar_zonas(
+        "Salon", 3, 7,
+        "Pasillo", 0, 0
+    )
+
+    # Crear dormitorio
+    vivienda.agregar_zona("Dormitorio", 5, 6)
+
+    # Asignar suciedad al dormitorio
+    for cuadrante in vivienda.obtener_zona("Dormitorio").cuadrantes:
+        cuadrante.establecer_suciedad(
+            ((4 * cuadrante.x + 7 * cuadrante.y + 2) % 9) * 10
+        )
+
+    # Conectar el pasillo con el dormitorio
+    vivienda.conectar_zonas(
+        "Pasillo", 1, 2,
+        "Dormitorio", 0, 2
+    )
+
+    # Obstáculos de la cama
+    for x in (4, 5):
+        for y in (0, 1, 2):
+            vivienda.obtener_cuadrante("Dormitorio", x, y).establecer_suciedad(0)
+            vivienda.establecer_obstaculo("Dormitorio", x, y)
+
+    # Obstáculos del escritorio y la silla
+    for x, y in [(1, 0), (2, 0), (2, 1)]:
+        vivienda.obtener_cuadrante("Dormitorio", x, y).establecer_suciedad(0)
+        vivienda.establecer_obstaculo("Dormitorio", x, y)
 
     # Crear robot
     robot = Robot(bateria=35)
