@@ -21,7 +21,24 @@ def crear_escenario():
     vivienda.obtener_cuadrante("Salon", 1, 0).establecer_suciedad(30)
     vivienda.obtener_cuadrante("Salon", 0, 1).establecer_suciedad(90)
 
-    for x, y in [(1, 0), (3, 1), (5, 2), (2, 4), (6, 5), (4, 6)]:
+    # Mobiliario del salón
+    obstaculos_salon = [
+        # Mueble de televisión
+        (0, 2), (0, 3), (0, 4), (0, 5),
+        # Sofá chaise longue
+        (5, 2), (5, 3), (5, 4), (5, 5), (4, 5),
+        # Mesa de centro
+        (2, 3), (2, 4),
+        # Planta
+        (1, 0),
+        # Mesa auxiliar
+        (5, 6),
+        # Lámpara
+        (6, 6)
+    ]
+
+    for x, y in obstaculos_salon:
+        vivienda.obtener_cuadrante("Salon", x, y).establecer_suciedad(0)
         vivienda.establecer_obstaculo("Salon", x, y)
 
     # Crear una segunda habitación

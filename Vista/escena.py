@@ -135,6 +135,182 @@ def pared(p, lado, compartida, puerta, indice):
         p.poligono((194, 116, 77), (-.397, -.19, .54), (-.397, .03, .87), (-.397, .21, .54))
         p.poligono((100, 145, 127), (-.395, -.21, .53), (-.395, .12, .76), (-.395, .22, .53))
 
+def mueble_tv(p):
+    # Estructura inferior de madera
+    p.caja(-.43, -1.90, .43, 1.90, .05, .48, (163, 115, 77))
+
+    # Encimera
+    p.caja(-.46, -1.94, .46, 1.94, .48, .55, (193, 149, 101))
+
+    # Puertas y tiradores
+    for y in (-1.84, -.92, .02, .94):
+        p.caja(.43, y, .46, y+.84, .10, .43, (185, 143, 101))
+        p.caja(.46, y+.30, .49, y+.54, .34, .38, (109, 84, 61))
+
+    # Base de la televisión
+    p.caja(-.24, -.55, .25, .55, .55, .60, (51, 61, 60))
+
+    # Soporte
+    p.caja(-.19, -.10, -.08, .10, .60, .76, (51, 61, 60))
+
+    # Marco de la televisión
+    p.caja(-.28, -1.15, -.17, 1.15, .72, 1.92, (35, 44, 46))
+
+    # Pantalla
+    p.caja(-.17, -1.08, -.15, 1.08, .79, 1.85, (115, 163, 181))
+
+    # Paisaje dentro de la pantalla
+    p.poligono((225, 175, 125),
+               (-.148, -1.08, .79),
+               (-.148, -.40, 1.45),
+               (-.148, .35, .79))
+
+    p.poligono((77, 117, 113),
+               (-.147, -.30, .79),
+               (-.147, .45, 1.55),
+               (-.147, 1.08, .79))
+
+    # Libros decorativos
+    for i, color in enumerate([(91, 128, 116),
+                               (184, 112, 78),
+                               (226, 205, 168)]):
+        p.caja(-.30, -1.78+i*.12,
+               .02, -1.69+i*.12,
+               .55, .86, color)
+
+    # Pequeña decoración
+    p.ovalo((228, 213, 176), (0, 1.55, .58), .35, .18)
+    p.caja(-.09, 1.46, .09, 1.64, .58, .85, (228, 213, 176))
+
+def sofa_l(p):
+    beige = (221, 207, 183)
+    cojin = (237, 224, 203)
+
+    # Estructura principal
+    p.caja(-.43, -1.94, .43, 1.94, .08, .36, beige)
+
+    # Extensión chaise longue
+    p.caja(-1.43, 1.02, -.43, 1.94, .08, .36, beige)
+
+    # Respaldo orientado hacia la televisión
+    p.caja(.26, -1.94, .43, 1.94, .34, .94, beige)
+
+    # Cojines de los asientos
+    for y in (-1.78, -.84, .10):
+        p.caja(-.40, y, .24, y+.88, .36, .51, cojin)
+
+    # Cojín alargado del chaise longue
+    p.caja(-1.39, 1.04, .24, 1.78, .36, .51, cojin)
+
+    # Reposabrazos
+    p.caja(-.43, -1.94, .43, -1.80, .36, .72, beige)
+    p.caja(-.43, 1.80, .43, 1.94, .36, .72, beige)
+
+    # Cojines decorativos
+    for y, color in [
+        (-1.40, (181, 111, 75)),
+        (-.45, (126, 151, 115)),
+        (.50, (181, 111, 75)),
+        (1.35, (126, 151, 115))
+    ]:
+        p.caja(.06, y-.18, .24, y+.18, .51, .85, color)
+
+    # Manta decorativa sobre el chaise longue
+    p.caja(-1.25, 1.06, -.96, 1.76, .51, .55, (181, 185, 157))
+
+    for x in (-1.22, -1.14, -1.06, -.98):
+        p.linea((153, 160, 133),
+                (x, 1.08, .555),
+                (x, 1.74, .555))
+
+def mesa_centro(p):
+    # Patas de madera
+    for x in (-.32, .24):
+        for y in (-.80, .72):
+            p.caja(x, y, x+.08, y+.08, 0, .38, (125, 87, 56))
+
+    # Estante inferior
+    p.caja(-.32, -.82, .32, .82, .10, .16, (170, 123, 81))
+
+    # Tablero superior
+    p.caja(-.42, -.93, .42, .93, .38, .47, (187, 139, 94))
+
+    # Libros
+    p.caja(-.28, -.75, .10, -.30, .47, .52, (93, 132, 119))
+    p.caja(-.25, -.72, .08, -.34, .52, .57, (227, 210, 178))
+
+    # Vela decorativa
+    p.caja(.05, .40, .23, .58, .47, .64, (239, 218, 175))
+    p.linea((85, 68, 49), (.14, .49, .64), (.14, .49, .68))
+
+    # Jarrón
+    p.caja(-.17, -.12, .09, .12, .47, .76, (193, 205, 190))
+
+    # Flores
+    for i in range(5):
+        a = i * math.tau / 5
+        x = -.04 + math.cos(a) * .17
+        y = math.sin(a) * .17
+
+        p.linea((92, 130, 77), (-.04, 0, .70), (x, y, .99), 2)
+        p.ovalo((245, 237, 211), (x, y, .99), .16, .11)
+
+def mesa_auxiliar(p):
+    # Base cilíndrica de madera
+    for i in range(18):
+        z = i * .025
+        p.ovalo((153, 111, 73), (0, 0, z), .80, .40)
+
+    # Tablero circular
+    p.ovalo((140, 99, 65), (0, 0, .45), 1.02, .51)
+    p.ovalo((194, 147, 99), (0, 0, .49), 1.02, .51)
+
+    # Libro decorativo
+    p.caja(-.22, -.18, .10, .16, .49, .54, (221, 211, 185))
+
+    # Maceta pequeña
+    p.caja(.04, -.12, .22, .06, .54, .71, (213, 203, 181))
+
+    # Hojas
+    for i in range(7):
+        a = i * math.tau / 7
+        x = .13 + math.cos(a) * .20
+        y = -.03 + math.sin(a) * .20
+
+        p.poligono(
+            (89, 135, 94),
+            (.13, -.03, .71),
+            (x, y, .84),
+            (x+.04, y+.04, .75)
+        )
+
+def alfombra_salon(p):
+    base = (214, 206, 178)
+    borde = (108, 142, 122)
+    detalle = (233, 228, 210)
+
+    # Base de la alfombra
+    p.tapa(base, -.48, -.48, .48, .48, .008)
+
+    # Borde
+    p.tapa(borde, -.48, -.48, .48, -.38, .010)   # arriba
+    p.tapa(borde, -.48, .38, .48, .48, .010)     # abajo
+    p.tapa(borde, -.48, -.38, -.38, .38, .010)   # izquierda
+    p.tapa(borde, .38, -.38, .48, .38, .010)     # derecha
+
+    # Centro claro
+    p.tapa(detalle, -.34, -.34, .34, .34, .011)
+
+
+
+
+
+
+
+
+
+
+
 
 def sillon(p, tela):
     for x in (-.30, .24):
@@ -195,6 +371,19 @@ def planta(p):
         p.poligono(hojas[i % 4], (0, 0, .47), (x*.47-y*.27, y*.47+x*.27, z-.1),
                    (x, y, z), (x*.55+y*.25, y*.55-x*.25, z-.15))
         p.linea((102, 143, 93), (0, 0, .47), (x, y, z))
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 def fregadero(p):
     # Mueble inferior
@@ -440,43 +629,41 @@ class Escena:
             self.suelos.append((x, y, estilo, bordes))
             self.rejilla.append([self.proyeccion.punto(x+a, y+b) for a, b in
                                 ((-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5))])
-            if c.obstaculo and c.zona == "Dormitorio" and c.x in (4, 5) and c.y in (0, 1, 2):
-                if (c.x, c.y) == (5, 2):
-                    self._objeto(x-.5, y-1, 1.35, cama)
-            elif c.obstaculo and c.zona == "Dormitorio" and c.y == 0 and c.x in (1, 2):
-                if c.x == 2:
-                    self._objeto(x-.5, y, .65, escritorio)
-
-            elif c.obstaculo and (c.zona, c.x, c.y) != ("Cocina", 3, 2):
-
-                muebles = {
-                    # Mobiliario del salón
-                    ("Salon", 1, 0): (aparador, ()),
-                    ("Salon", 3, 1): (planta, ()),
-                    ("Salon", 2, 4): (sillon, ((192, 119, 87),)),
-                    ("Salon", 5, 2): (sillon, ((109, 150, 134),)),
-                    ("Salon", 4, 6): (mesa, ()),
-                    ("Salon", 6, 5): (lampara, ()),
-
-                    # Mobiliario de la cocina
-                    ("Cocina", 1, 0): (fregadero, ()),
-                    ("Cocina", 2, 0): (vitroceramica, ()),
-                    ("Cocina", 3, 0): (nevera, ()),
-                    ("Cocina", 4, 2): (mesa_cocina, ()),
-
-                    # Mobiliario del dormitorio
-                    ("Dormitorio", 2, 1): (silla_oficina, ())
-                }
-
-                funcion, args = muebles.get(
-                    (c.zona, c.x, c.y),
-                    (aparador, ())
-                )
-
-                self._objeto(x, y, .06, funcion, *args)
-                self.sombras.append(
-                    self.proyeccion.punto(x+.055, y+.035)
-                )
+            
+            if c.obstaculo:
+                # Mobiliario del salón
+                if c.zona == "Salon":
+                    if (c.x, c.y) == (0, 5):
+                        self._objeto(x, y-1.5, 1.56, mueble_tv)
+                    elif (c.x, c.y) == (5, 5):
+                        self._objeto(x, y-1.5, 1.56, sofa_l)
+                    elif (c.x, c.y) == (2, 4):
+                        self._objeto(x, y-.5, .56, mesa_centro)
+                    elif (c.x, c.y) == (5, 6):
+                        self._objeto(x, y, .06, mesa_auxiliar)
+                    elif (c.x, c.y) == (1, 0):
+                        self._objeto(x, y, .06, planta)
+                    elif (c.x, c.y) == (6, 6):
+                        self._objeto(x, y, .06, lampara)
+                # Mobiliario de la cocina
+                elif c.zona == "Cocina":
+                    if (c.x, c.y) == (1, 0):
+                        self._objeto(x, y, .06, fregadero)
+                    elif (c.x, c.y) == (2, 0):
+                        self._objeto(x, y, .06, vitroceramica)
+                    elif (c.x, c.y) == (3, 0):
+                        self._objeto(x, y, .06, nevera)
+                    elif (c.x, c.y) == (4, 2):
+                        self._objeto(x, y, .06, mesa_cocina)
+                # Mobiliario del dormitorio
+                elif c.zona == "Dormitorio":
+                    if (c.x, c.y) == (5, 2):
+                        self._objeto(x-.5, y-1, 1.35, cama)
+                    elif (c.x, c.y) == (2, 0):
+                        self._objeto(x-.5, y, .65, escritorio)
+                    elif (c.x, c.y) == (2, 1):
+                        self._objeto(x, y, .06, silla_oficina)
+                        
             if (c.zona, c.x, c.y) == base:
                 self._objeto(x, y, -.21, estacion)
         self.objetos.sort(key=lambda obj: obj[0])
@@ -495,7 +682,7 @@ class Escena:
     def _pieza(self, x, y, funcion, *args):
         # Supermuestreo y recorte para guardar sólo los píxeles de la pieza.
         s = self.proyeccion.escala
-        if funcion in (cama, escritorio):
+        if funcion in (cama, escritorio, mueble_tv, sofa_l, mesa_centro):
             ancho, alto = math.ceil(s*5.2)+4, math.ceil(s*4.5)+4
         else:
             ancho, alto = math.ceil(s*2.4)+4, math.ceil(s*3)+4
@@ -524,6 +711,15 @@ class Escena:
         for x, y, estilo, bordes in self.suelos:
             cx, cy = self.centros[x, y]
             self._baldosa(Pincel(self.fondo, (cx+ox, cy+oy), s), x, y, estilo, bordes)
+        # Dibujar la alfombra del salón
+        if "Salon" in self.plano.zonas:
+            for u, v in [(2, 3), (3, 3), (4, 3),
+                        (2, 4), (3, 4), (4, 4)]:
+
+                x, y = self.plano.mundo("Salon", u, v)
+                cx, cy = self.proyeccion.punto(x, y)
+
+                alfombra_salon(Pincel(self.fondo, (cx+ox, cy+oy), s))
         luz = pygame.Surface(tamano, pygame.SRCALPHA)
         for x, y in self.luces:
             p = Pincel(luz, (x+ox, y+oy), s)
