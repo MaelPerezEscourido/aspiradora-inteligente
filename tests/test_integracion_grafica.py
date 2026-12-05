@@ -4,24 +4,38 @@ import io
 import os
 import unittest
 from contextlib import redirect_stdout
+from copy import deepcopy
 from unittest.mock import patch
 
 import pygame
 
 from Control.controlador import Controlador
 from Control.reproductor import Reproductor
-from Modelo.robot import EstadoRobot
+from Modelo.robot import EstadoRobot, Robot
+from Modelo.vivienda import Vivienda
+from Modelo.cargador import Cargador
 from Vista.vista import Vista
 from main import crear_escenario, ejecutar_fotograma, main
-from test_prototipo import crear_escenario as crear_pequeno
 
 
 def escenario_pequeno(bateria=35):
-    return (*crear_pequeno(bateria), Controlador())
+    vivienda = Vivienda()
+    for nombre in ('Salon', 'Cocina'):
+        vivienda.agregar_zona(nombre, 2, 2)
+    for zona, x, y, suciedad in (
+        ('Salon', 0, 0, 70), ('Salon', 1, 0, 30), ('Salon', 0, 1, 90),
+        ('Cocina', 0, 0, 100), ('Cocina', 1, 0, 95), ('Cocina', 0, 1, 40),
+    ):
+        vivienda.obtener_cuadrante(zona, x, y).establecer_suciedad(suciedad)
+    vivienda.establecer_obstaculo('Salon', 1, 0)
+    vivienda.conectar_zonas('Salon', 1, 1, 'Cocina', 0, 1)
+    robot = Robot(bateria=bateria)
+    robot.actualizar_posicion('Salon', 0, 0)
+    return vivienda, robot, Cargador('Salon', 0, 0), Controlador()
 
 
 def instantanea(vivienda, robot):
-    return (vars(robot).copy(),
+    return (deepcopy(vars(robot)),
             [(c.zona, c.x, c.y, c.suciedad, c.obstaculo)
              for z in vivienda.zonas.values() for c in z.cuadrantes])
 
@@ -85,8 +99,12 @@ class TestReproductor(unittest.TestCase):
         self.assertNotEqual(instantanea(self.r.vivienda, self.r.robot), anterior)
 
     def test_recarga_visible_pausable_y_sin_bateria_inventada(self):
+        # Condición inicial que requiere recargar en este escenario.
+        self.r.robot.bateria = 12
         self.r.iniciar()
         self.avanzar_hasta(lambda: self.r.robot.estado == EstadoRobot.CARGAR)
+        self.assertTrue(self.r.cargador.esta_robot_en_cargador(self.r.robot))
+        self.assertLess(self.r.robot.bateria, 100)
         anterior = instantanea(self.r.vivienda, self.r.robot)
         self.r.actualizar(0.4)
         self.assertEqual(instantanea(self.r.vivienda, self.r.robot), anterior)
@@ -205,6 +223,8 @@ class TestEventosPygame(unittest.TestCase):
         self.assertFalse(self.tecla(pygame.K_ESCAPE))
 
     def test_eventos_y_dibujo_durante_toda_la_simulacion(self):
+        # Forzar un ciclo que incluya navegación, limpieza y recarga.
+        self.r.robot.bateria = 12
         self.tecla(pygame.K_SPACE)
         estados, zonas = set(), set()
         for _ in range(3000):
@@ -216,9 +236,11 @@ class TestEventosPygame(unittest.TestCase):
             if self.r.estado == "Finalizado":
                 break
         self.assertEqual(self.r.estado, "Finalizado")
-        self.assertTrue({EstadoRobot.CARGAR, EstadoRobot.LIMPIAR,
-                         EstadoRobot.REGRESAR_BASE}.issubset(estados))
+        self.assertTrue({EstadoRobot.CARGAR, EstadoRobot.NAVEGAR,
+                         EstadoRobot.EVALUAR_BATERIA, EstadoRobot.REGRESAR_BASE}.issubset(estados))
         self.assertEqual(zonas, {"Salon", "Cocina"})
+        self.assertTrue(all(z.esta_limpia() for z in self.r.vivienda.zonas.values()))
+        self.assertTrue(self.r.cargador.esta_robot_en_cargador(self.r.robot))
         self.assertNotIn("iniciar", self.v.botones)
         pygame.event.post(pygame.event.Event(pygame.QUIT))
         self.assertFalse(ejecutar_fotograma(self.r, self.v, 1))

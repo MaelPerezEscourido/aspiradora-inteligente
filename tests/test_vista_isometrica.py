@@ -21,7 +21,9 @@ class TestPlano(unittest.TestCase):
         b = plano.mundo("Cocina", 0, 1)
         self.assertEqual(b, (a[0]+1, a[1]))
         self.assertEqual(plano.puertas[a[0], a[1], (1, 0)], plano.puertas[b[0], b[1], (-1, 0)])
-        self.assertEqual(len(plano.celdas), 68)
+        self.assertEqual(len(plano.celdas), 117)
+        self.assertEqual(len(plano.celdas), sum(
+            len(z.cuadrantes) for z in vivienda.zonas.values()))
         for (x, y), c in plano.celdas.items():
             self.assertIs(vivienda.obtener_cuadrante(c.zona, c.x, c.y), c)
             self.assertEqual(plano.mundo(c.zona, c.x, c.y), (x, y))
